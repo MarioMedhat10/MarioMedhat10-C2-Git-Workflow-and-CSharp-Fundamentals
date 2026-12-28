@@ -5,21 +5,35 @@ decimal grossSales = 210000m;
 decimal returnedProducts = 6000m;
 decimal monthlyTarget = 120000m;
 
+const decimal ZeroAmount = 0m;
+const decimal PercentageMultiplier = 100m;
+const decimal AchievementThreshold50Percent = 50m;
+const decimal AchievementThreshold100Percent = 100m;
+const decimal AchievementThreshold150Percent = 150m;
+const decimal CommissionRateBelow50Percent = 0m;
+const decimal CommissionRateFrom50Percent = 0.02m;
+const decimal CommissionRateFrom100Percent = 0.05m;
+const decimal CommissionRateFrom150Percent = 0.08m;
+const decimal ReturnPenaltyThresholdPercent = 10m;
+const decimal ReturnPenaltyFraction = 0.5m;
+const decimal BonusMaximumReturnRatePercent = 5m;
+const decimal PerformanceBonusAmountEgp = 2000m;
+
 // ========== VALIDATION ==========
 bool isValid = true;
 string errorMessage = "";
 
-if (basicSalary < 0)
+if (basicSalary < ZeroAmount)
 {
     isValid = false;
     errorMessage = "Error: Basic salary cannot be negative.";
 }
-else if (grossSales < 0)
+else if (grossSales < ZeroAmount)
 {
     isValid = false;
     errorMessage = "Error: Gross sales cannot be negative.";
 }
-else if (returnedProducts < 0)
+else if (returnedProducts < ZeroAmount)
 {
     isValid = false;
     errorMessage = "Error: Returned products value cannot be negative.";
@@ -29,7 +43,7 @@ else if (returnedProducts > grossSales)
     isValid = false;
     errorMessage = "Error: Returned products value cannot exceed gross sales.";
 }
-else if (monthlyTarget <= 0)
+else if (monthlyTarget <= ZeroAmount)
 {
     isValid = false;
     errorMessage = "Error: Monthly target must be greater than zero.";
@@ -39,47 +53,47 @@ if (isValid)
 {
     // ========== CALCULATIONS ==========
     decimal netSales = grossSales - returnedProducts;
-    decimal targetAchievement = netSales / monthlyTarget * 100;
+    decimal targetAchievement = netSales / monthlyTarget * PercentageMultiplier;
     decimal commissionRate;
 
-    if (targetAchievement < 50)
+    if (targetAchievement < AchievementThreshold50Percent)
     {
-        commissionRate = 0m;
+        commissionRate = CommissionRateBelow50Percent;
     }
-    else if (targetAchievement < 100)
+    else if (targetAchievement < AchievementThreshold100Percent)
     {
-        commissionRate = 0.02m;
+        commissionRate = CommissionRateFrom50Percent;
     }
-    else if (targetAchievement < 150)
+    else if (targetAchievement < AchievementThreshold150Percent)
     {
-        commissionRate = 0.05m;
+        commissionRate = CommissionRateFrom100Percent;
     }
     else
     {
-        commissionRate = 0.08m;
+        commissionRate = CommissionRateFrom150Percent;
     }
 
     decimal originalCommission = netSales * commissionRate;
-    decimal returnRate = 0m;
+    decimal returnRate = ZeroAmount;
 
-    if (grossSales > 0)
+    if (grossSales > ZeroAmount)
     {
-        returnRate = returnedProducts / grossSales * 100;
+        returnRate = returnedProducts / grossSales * PercentageMultiplier;
     }
 
-    decimal commissionDeduction = 0m;
+    decimal commissionDeduction = ZeroAmount;
 
-    if (returnRate > 10)
+    if (returnRate > ReturnPenaltyThresholdPercent)
     {
-        commissionDeduction = originalCommission * 0.5m;
+        commissionDeduction = originalCommission * ReturnPenaltyFraction;
     }
 
     decimal finalCommission = originalCommission - commissionDeduction;
-    decimal performanceBonus = 0m;
+    decimal performanceBonus = ZeroAmount;
 
-    if (targetAchievement >= 150 && returnRate <= 5)
+    if (targetAchievement >= AchievementThreshold150Percent && returnRate <= BonusMaximumReturnRatePercent)
     {
-        performanceBonus = 2000m;
+        performanceBonus = PerformanceBonusAmountEgp;
     }
 
     decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
@@ -87,15 +101,15 @@ if (isValid)
     // ========== REPORT ==========
     string performanceStatus;
 
-    if (targetAchievement >= 150)
+    if (targetAchievement >= AchievementThreshold150Percent)
     {
         performanceStatus = "Outstanding";
     }
-    else if (targetAchievement >= 100)
+    else if (targetAchievement >= AchievementThreshold100Percent)
     {
         performanceStatus = "Target Achieved";
     }
-    else if (targetAchievement >= 50)
+    else if (targetAchievement >= AchievementThreshold50Percent)
     {
         performanceStatus = "Below Target";
     }
