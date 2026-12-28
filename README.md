@@ -1,2 +1,8 @@
-# MarioMedhat10-C2-Git-Workflow-and-CSharp-Fundamentals
-Assignment repo for assignment/1-16 ([C2] Git Workflow and CSharp Fundamentals)
+# SalesCommission
+
+**Description:**
+A C# console app to calculate a salesperson's monthly commission and total pay, including returns and bonuses.
+
+**To run it:**
+- Install the .NET 10 SDK.
+- Open a terminal in the repo folder, then run `dotnet run --project SalesCommission`.
