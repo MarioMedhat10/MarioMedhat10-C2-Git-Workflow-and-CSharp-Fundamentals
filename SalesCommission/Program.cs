@@ -105,7 +105,7 @@ if (isValid)
 
     // ========== REPORT ==========
     Console.WriteLine("==================================================");
-    Console.WriteLine("                 MONTHLY SALES COMPENSATION REPORT");
+    Console.WriteLine("        MONTHLY SALES COMPENSATION REPORT");
     Console.WriteLine("==================================================");
     Console.WriteLine($"Employee Name                 : {employeeName}");
     Console.WriteLine($"Basic Salary                  : {basicSalary:N2} EGP");
@@ -125,6 +125,7 @@ if (isValid)
     Console.WriteLine("--------------------------------------------------");
     Console.WriteLine($"Final Compensation            : {finalCompensation:N2} EGP");
     Console.WriteLine($"Performance Status            : {performanceStatus}");
+    Console.WriteLine("==================================================");
 }
 else
 {
