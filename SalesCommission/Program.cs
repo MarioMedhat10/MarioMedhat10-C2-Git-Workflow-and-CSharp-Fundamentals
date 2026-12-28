@@ -55,22 +55,27 @@ if (isValid)
     decimal netSales = grossSales - returnedProducts;
     decimal targetAchievement = netSales / monthlyTarget * PercentageMultiplier;
     decimal commissionRate;
+    string performanceStatus;
 
     if (targetAchievement < AchievementThreshold50Percent)
     {
         commissionRate = CommissionRateBelow50Percent;
+        performanceStatus = "Needs Improvement";
     }
     else if (targetAchievement < AchievementThreshold100Percent)
     {
         commissionRate = CommissionRateFrom50Percent;
+        performanceStatus = "Below Target";
     }
     else if (targetAchievement < AchievementThreshold150Percent)
     {
         commissionRate = CommissionRateFrom100Percent;
+        performanceStatus = "Target Achieved";
     }
     else
     {
         commissionRate = CommissionRateFrom150Percent;
+        performanceStatus = "Outstanding";
     }
 
     decimal originalCommission = netSales * commissionRate;
@@ -99,25 +104,6 @@ if (isValid)
     decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
 
     // ========== REPORT ==========
-    string performanceStatus;
-
-    if (targetAchievement >= AchievementThreshold150Percent)
-    {
-        performanceStatus = "Outstanding";
-    }
-    else if (targetAchievement >= AchievementThreshold100Percent)
-    {
-        performanceStatus = "Target Achieved";
-    }
-    else if (targetAchievement >= AchievementThreshold50Percent)
-    {
-        performanceStatus = "Below Target";
-    }
-    else
-    {
-        performanceStatus = "Needs Improvement";
-    }
-
     Console.WriteLine("==================================================");
     Console.WriteLine("                 MONTHLY SALES COMPENSATION REPORT");
     Console.WriteLine("==================================================");
